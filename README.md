@@ -6,6 +6,6 @@ Písmo Hanken Grotesk je pod licencí SIL OFL 1.1 (OFL.txt).
 
 ## Instalace na iPhone
 
-1. Otevři v Safari https://karolveleba.github.io/Meditacni-appka/
+1. Otevři v Safari https://dainty-sunshine-6819b6.netlify.app/
 2. Klepni na Sdílet a vyber Přidat na plochu.
 3. Appku spouštěj z ikony na ploše. Údaje ze Safari se do ní nepřenášejí.
