@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<title>Meditace</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Meditace">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:"Hanken Grotesk";font-weight:100 900;font-display:swap;src:url(hanken-grotesk-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+100-130,U+132-151,U+154-17E,U+2C7,U+2DD}
+@font-face{font-family:"Hanken Grotesk";font-weight:100 900;font-display:swap;src:url(hanken-grotesk-latin-wght-normal.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;color-scheme:dark;background:#000;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;touch-action:manipulation;color:#e9ece8;font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding-top:env(safe-area-inset-top,0px)}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;min-height:44px;padding:0 14px}
+button:focus-visible,input:focus-visible{outline:3px solid #9fd0ff;outline-offset:2px}
+[hidden]{display:none!important}
+#app{position:relative;flex:1;min-height:0;width:100%;max-width:430px;overflow:hidden;background:#000;display:flex;flex-direction:column}
+@media(min-width:600px){#app{flex:0 1 844px;width:390px;border-radius:46px;box-shadow:0 0 0 9px #0a0b0b,0 0 0 11px #4a504e;margin:10px 0 24px}}
+.screen{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden}
+nav{flex:none;display:grid;grid-template-columns:1fr 1fr;padding:6px 20px max(14px,env(safe-area-inset-bottom,0px));background:#000;position:relative}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;padding:7px 0;color:#9a9f9c}
+nav svg{width:26px;height:26px}
+nav [aria-current]{color:#fff;font-weight:600}
+#tabM svg{color:#ee4636}#tabS svg{color:#68c04a}
+
+/* meditace */
+#med{background:#000}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{position:relative;display:flex;justify-content:flex-end;padding:14px 12px 0;min-height:58px;align-items:center}
+.top h2{margin:0 auto 0 0;font-size:24px;font-weight:500;padding-left:12px}
+.link{color:#c9cecb;font-size:15px;display:flex;align-items:center;gap:7px}
+.orb{position:relative;margin:auto;width:min(250px,36vh);aspect-ratio:1;border-radius:50%;background:#000;box-shadow:0 0 2px 2px #ff7a66,-4px -6px 30px 2px #dc392dcc,-14px -18px 95px 10px #94241d88;display:grid;place-content:center;text-align:center}
+.orb::before{content:"";position:absolute;inset:-34px;border-radius:50%;border:1px solid #ec4a3c55;animation:br 9s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.1);opacity:.35}}
+.orb strong{font-size:92px;font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
+.orb span{color:#b9bdb9;font-size:16px}
+.orb svg{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);transform:rotate(-90deg)}
+.run .orb{box-shadow:none;color:#c6c9c5}.run .orb strong{font-size:62px}
+.lens{position:relative;display:grid;grid-template-columns:repeat(7,1fr);padding:0 16px;gap:2px}
+.lens button{padding:0;height:52px;font-size:20px;font-weight:300;color:#a5aaa7;border-radius:50%;justify-self:center;width:46px}
+.lens [aria-pressed=true]{color:#fff;background:#d6352a;font-weight:500;height:46px;align-self:center}
+.quote cite,.quote p{-webkit-user-select:text;user-select:text}
+.wake{position:relative;display:block;margin:0 auto 18px;background:#94241d;color:#fff;border-radius:22px;padding:0 20px;font-weight:500}
+.tip{position:relative;margin:0 24px 14px;background:#1a1c1b;border-radius:16px;padding:12px 16px 4px;font-size:15px}.tip button{color:#ff8a7a;font-weight:500;padding:0 14px;margin-left:-14px}
+.bk{margin:34px 24px 0;border-top:1px solid #ffffff1c;padding-top:14px}.st .bk h2{margin:0;font-size:20px}.bk p{margin:0 0 12px;color:#b9bdb9;font-size:15px}.bk p.old{color:#ff8a7a}.bk div{display:flex;gap:12px}.bk div button{flex:1;height:50px;border-radius:25px;background:#1a1c1b}
+.row{position:relative;display:flex;justify-content:space-between;align-items:center;margin:16px 24px;padding:0 18px;height:54px;border-radius:16px;background:#151716;text-align:left}
+.row i{font-style:normal;color:#a5aaa7}
+.main{position:relative;display:block;margin:0 24px 20px;height:58px;border-radius:29px;background:#d6352a;color:#fff;font-size:18px;font-weight:600;width:calc(100% - 48px)}
+.two{position:relative;display:flex;gap:12px;padding:0 24px 28px}.two button{flex:1;height:54px;border-radius:27px;background:#1a1c1b}
+.sheet{position:absolute;inset:0;background:#000c;display:flex;align-items:flex-end;z-index:5}
+.sheet>div{width:100%;max-height:94%;display:flex;flex-direction:column;background:#191b1a;border-radius:26px 26px 0 0;padding:22px 24px}
+.sheet h3{margin:0 0 6px;font-size:21px;font-weight:500}.sheet p{margin:0 0 16px;color:#b9bdb9}
+.snd{display:flex;width:100%;justify-content:space-between;align-items:center;border-top:1px solid #ffffff1c;padding:8px 0;text-align:left;flex:none}
+.snd small{display:block;color:#a5aaa7;font-size:14px}.snd em{font-style:normal;width:22px;height:22px;border-radius:50%;border:2px solid #777}
+.snd[aria-pressed=true] em{border:7px solid #ec4a3c}
+.sheet .main{margin:14px 0 0;width:100%;flex:none}
+.quote{position:relative;margin:auto 0;padding:0 32px}
+.quote p{font-size:clamp(25px,7.4vw,31px);line-height:1.28;font-weight:300;margin:0 0 22px;text-wrap:balance}
+@media(min-width:600px){.quote p{font-size:30px}}
+.quote cite{font-style:normal;color:#b9bdb9;display:block}
+.done{position:relative;text-align:center;color:#b9bdb9;margin:0 0 20px}
+.scr{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.first{position:relative;min-height:calc(100% - 62px);display:flex;flex-direction:column;padding-top:30px}
+.st{padding:8px 0 30px}.st h2{margin:0 24px;font-size:24px;font-weight:500;line-height:44px}
+.grp{margin:14px 0 4px;font-size:15px;color:#ff8a7a;font-weight:500}
+.sheet .list{overflow-y:auto;flex:1;min-height:0}
+.seg{display:flex;margin:10px 24px 0;background:#1a1c1b;border-radius:14px;padding:3px}.seg button{flex:1;border-radius:11px}.seg [aria-pressed=true]{background:#94241d;color:#fff;font-weight:500}
+.per{display:flex;align-items:center;justify-content:space-between;margin:12px 14px 0;font-size:18px}.per button{font-size:24px}.per button:disabled{opacity:.25}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;padding:8px 24px 0}.nums strong{display:block;font-size:44px;white-space:nowrap;font-weight:200;line-height:1.1}.nums span{color:#b9bdb9}
+.bars{display:flex;align-items:flex-end;gap:3px;height:150px;margin:28px 24px 0;border-bottom:1px solid #ffffff33}.bars i{flex:1;background:#d6352a;border-radius:3px 3px 0 0}
+.ax{display:flex;justify-content:space-between;margin:6px 24px 0;color:#a5aaa7;font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:9px;margin:22px 20px 0;text-align:center;font-variant-numeric:tabular-nums}
+.cal b{font-weight:400;font-size:14px;color:#a5aaa7}.cal span{height:38px;line-height:38px;color:#a5aaa7;position:relative}
+.cal .on{background:#94241d;color:#fff}.cal .l{border-radius:19px 0 0 19px}.cal .e{border-radius:0 19px 19px 0}.cal .l.e{border-radius:19px;width:38px;justify-self:center}
+.cal .now::before{content:"";position:absolute;inset:-3px 0;width:44px;margin:auto;border-radius:50%;border:2px solid #fff}.cal .now.on::before{background:#dc392d}.cal i{position:relative;font-style:normal}
+.note{margin:22px 24px 0;font-size:14px;color:#a5aaa7}
+
+/* cukr */
+#sug{background:#bfe2f6;color:#12303f;transition:background .8s}
+#sug.dry{background:#d3dbde}
+#sug header{position:relative;z-index:1;padding:26px 24px 0}
+#sug h2{margin:0;font-size:36px;line-height:1.05;font-weight:600}
+#sug header p{margin:6px 0 0;font-size:17px}
+.land{flex:1;min-height:0;position:relative}.land svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ground{position:relative;background:#3f8f3f;color:#fff;padding:2px 24px 18px;z-index:1}
+.dry .ground{background:#7d7440}
+.big{width:100%;height:66px;border-radius:33px;background:#fff;color:#14502a;font-size:20px;font-weight:600}
+.big:disabled{background:#1f5a2c;color:#fff;cursor:default}
+.sub{min-height:44px;display:flex;align-items:center;justify-content:center;font-size:15px;text-align:center;margin-top:4px}
+.sub button{text-decoration:underline;text-underline-offset:3px;padding:0 8px}
+.yest{background:#fff;color:#12303f;border-radius:18px;padding:12px 16px 6px;margin-bottom:12px}
+.yest div{display:flex;gap:4px;margin-left:-12px}.yest button{font-weight:600;color:#14602f;padding:0 12px}
+.fall{position:absolute;width:26px;height:26px;z-index:2;left:50%;top:38%;animation:fall 2.6s ease-in forwards}
+@keyframes fall{25%{transform:translate(38px,60px) rotate(60deg)}50%{transform:translate(-14px,130px) rotate(-30deg)}75%{transform:translate(30px,200px) rotate(70deg);opacity:1}100%{transform:translate(8px,260px) rotate(10deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fall{display:none}}
+@media(max-height:680px){.ground{padding-bottom:8px}.orb strong{font-size:70px}#sug header{padding-top:14px}}
+</style></head><body>
+<main id="app">
+ <section class="screen" id="med"></section>
+ <section class="screen" id="sug" hidden></section>
+ <nav id="nav">
+  <button id="tabM" aria-current="page"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="13" cy="13" r="5.5"/><circle cx="13" cy="13" r="10.5" opacity=".5"/></svg>Meditace</button>
+  <button id="tabS"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 24V11M13 15C6 15 4 11 4 6c6 0 9 3 9 9ZM13 11c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg>Bez cukru</button>
+ </nav>
+</main>
+<input type="file" id="file" hidden>
+<script src="quotes.js"></script>
+<script src="data.js"></script>
+<script>
+function boot(){
+const $=s=>document.querySelector(s), calm=matchMedia('(prefers-reduced-motion: reduce)');
+const LENS=[7,12,15,18,21,25,30];
+const SOUNDS=[['Klidný proud','Smyčce a varhany, pomalé přelévání akordů'],['Noční obloha','Jemné vysoké tóny nad hlubokým základem'],['Ranní mlha','Tiché hlasy a dech flétny'],['Tibetské mísy','Rozeznívané třením, bez úderů'],['Hluboké tóny','Souvislý hluboký akord'],['Hnědý šum','Hluboký, nejlépe tlumí vlak'],['Déšť','Měkký a rovnoměrný'],['Vlny','Pomalu přicházejí a odcházejí'],['Ticho','Jen gong na začátku a na konci']];
+const MES=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
+const pl=(n,a,b,c)=>n===1?a:n>1&&n<5?b:c;
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let tab='med',len=D.len,snd=D.snd,mask=D.mask,run=null;
+
+/* ---------- zvuk ---------- */
+let ac,node,gain;
+const audio=()=>{if(navigator.audioSession)navigator.audioSession.type='playback';ac??=new (window.AudioContext||webkitAudioContext)();ac.resume();return ac};
+function noise(kind){const n=ac.sampleRate*8,b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=kind?w*.35:l*3.2}for(let i=0;i<4000;i++){const k=i/4000;d[i]=d[i]*k+d[n-4000+i]*(1-k)}}const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=(n-4000)/ac.sampleRate;return s}
+/* Dozvuk se ztlumenými výškami */
+function hall(){const n=ac.sampleRate*5,b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let l=0;for(let i=0;i<n;i++){l+=.16*(Math.random()*2-1-l);d[i]=l*(1-i/n)**2.6*Math.min(1,i/2500)}}const v=ac.createConvolver();v.buffer=b;return v}
+/* Plynulá hudba: každý hlas hraje tóny, které se překrývají o celou polovinu (sin² + cos² = 1).
+   Žádný tón nemá úder ani mezeru a skladba se skládá za běhu, takže nemá smyčku ani napojení. */
+const SWELL=Float32Array.from({length:129},(_,i)=>Math.sin(Math.PI*i/128)**2);
+const WAVES={strings:[1,.42,.26,.13,.08,.045,.025],organ:[1,.5,.08,.16,.02,.03],voice:[1,.55,.34,.1,.05,.09,.03],air:[1,.1,.035,.01],deep:[1,.3,.1,.03]};
+const BOWLS=[[1,.68],[1.0035,.2],[2.71,.13],[2.716,.045],[5.15,.012]];
+/* w barva, n hlasů, P rozestup tónů v s, lo–hi rozsah (MIDI), v hlasitost, br perioda pomalého zesilování */
+const PIECES=[
+ {root:50,sc:[0,2,4,7,9],wet:.5,lay:[{w:'deep',n:2,P:21,bass:1,v:.3},{w:'strings',n:4,P:13,lo:50,hi:71,v:.1,br:97},{w:'organ',n:2,P:17,lo:55,hi:74,v:.06,br:71},{w:'strings',n:1,P:5.5,lo:66,hi:81,v:.07,br:131,walk:1}]},
+ {root:45,sc:[0,2,3,7,10],wet:.7,lay:[{w:'deep',n:2,P:23,bass:1,v:.34},{w:'organ',n:3,P:15,lo:52,hi:69,v:.07,br:89},{w:'air',n:3,P:9,lo:69,hi:86,v:.04,br:61},{w:'air',n:1,P:6.5,lo:64,hi:79,v:.08,br:127,walk:1}]},
+ {root:48,sc:[0,2,4,7,11],wet:.65,lay:[{w:'deep',n:2,P:19,bass:1,v:.28},{w:'voice',n:4,P:14,lo:52,hi:71,v:.085,br:83},{w:'air',n:1,P:5,lo:67,hi:81,v:.1,br:109,walk:1},{w:'strings',n:2,P:16,lo:48,hi:64,v:.07,br:73}]},
+ {root:43,sc:[0,2,5,7,9],wet:.45,lay:[{w:'deep',n:2,P:25,bass:1,v:.22},{w:'bowl',n:3,P:12,lo:50,hi:67,v:.19,br:101},{w:'bowl',n:1,P:9,lo:62,hi:74,v:.09,br:67}]}];
+function music(i,out,t0){const pc=PIECES[i],lp=ac.createBiquadFilter(),rv=hall(),wet=ac.createGain();lp.type='lowpass';lp.frequency.value=2400;lp.Q.value=.2;wet.gain.value=pc.wet;lp.connect(out);lp.connect(rv);rv.connect(wet).connect(out);
+ const W={};for(const k in WAVES)W[k]=ac.createPeriodicWave(new Float32Array(WAVES[k].length+1),Float32Array.from([0,...WAVES[k]]));
+ /* každé asi čtyři minuty se tónina nenápadně posune */
+ const KEYS=[0,5,0,7,0,-5,2,7],voices=[];
+ for(const L of pc.lay)for(let j=0;j<L.n;j++){const g=ac.createGain(),pan=ac.createStereoPanner();pan.pan.value=L.bass?0:(L.n===1?.12:-.55+1.1*j/(L.n-1));g.gain.value=L.v*(L.br?.72:1);g.connect(pan).connect(lp);
+  if(L.br){const o=ac.createOscillator(),d=ac.createGain();o.frequency.value=1/(L.br+j*7);d.gain.value=L.v*.28;o.connect(d).connect(g.gain);o.start(t0);node?.push(o)}
+  voices.push({L,j,g,t:t0-L.P*(1-(j+.5)/L.n),m:L.bass?0:L.lo+(L.hi-L.lo)*(j+.5)/L.n})}
+ const pick=(v,t)=>{const L=v.L,key=KEYS[Math.floor(Math.max(0,t-t0)/233)%KEYS.length],r=pc.root+key;if(L.bass){let b=r;while(b>47)b-=12;return b+(v.j?7:0)}
+  const c=[];for(let m=L.lo;m<=L.hi;m++)if(pc.sc.includes(((m-r)%12+12)%12)&&!voices.some(o=>o!==v&&o.L===L&&Math.abs(o.m-m)<2))c.push(m);
+  c.sort((a,b)=>Math.abs(a-v.m)-Math.abs(b-v.m));const near=c.filter(m=>m!==v.m).slice(0,L.walk?3:4);return near.length?near[Math.random()*near.length|0]:v.m};
+ const note=(v,t)=>{v.m=pick(v,t);const f=440*2**((v.m-69)/12),d=v.L.P*2,s=Math.max(t,t0),k=ac.createGain(),end=t+d;
+  k.gain.value=0;k.connect(v.g);if(t>=t0)k.gain.setValueCurveAtTime(SWELL,t,d);else{const a=Math.floor((t0-t)/d*128),q=SWELL.slice(a);k.gain.setValueCurveAtTime(q,t0,end-t0)}
+  const list=v.L.w==='bowl'?BOWLS:[[1,.72],[1.0022,.26]];list.forEach(([mul,a],n)=>{const o=ac.createOscillator(),g=ac.createGain();if(v.L.w!=='bowl')o.setPeriodicWave(W[v.L.w]);o.frequency.value=f*mul;g.gain.value=a;o.connect(g).connect(k);o.start(s);o.stop(end+.05);if(node){node.add(o);o.onended=()=>{node?.delete(o);if(!n)k.disconnect()}}})};
+ return until=>{for(const v of voices)while(v.t<until){note(v,v.t);v.t+=v.L.P}}}
+let out;
+function play(i,rise=1.5){stop();if(i===8)return;audio();out=ac.createGain();gain=ac.createGain();gain.gain.setValueAtTime(0,ac.currentTime);gain.gain.linearRampToValueAtTime(.5,ac.currentTime+rise);gain.connect(out).connect(ac.destination);node=new Set();node.push=o=>node.add(o);
+ const osc=(f,v,to)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=v;o.connect(g).connect(to);o.start();node.push(o);return g};
+ const bed=(k,fq,v)=>{const s=noise(k),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=fq;g.gain.value=v;s.connect(f).connect(g).connect(gain);s.start();node.push(s);return g};
+ if(i<5&&mask)bed(0,420,.3);
+ if(i<4){const mine=node,go=music(i,gain,ac.currentTime+.05);go(ac.currentTime+30);const id=setInterval(()=>{if(node!==mine)return clearInterval(id);go(ac.currentTime+30)},4000);return}
+ if(i===4){for(const [f,v,r] of[[65.4,.3,.05],[98,.2,.07],[130.8,.13,.041],[196,.06,.09]]){const g=osc(f,v,gain);osc(f*1.004,v*.6,gain);osc(r,v*.5,g.gain)}return}
+ if(i===7)osc(.09,.42,bed(1,900,.55).gain);else bed(i===6,i===6?3800:500,1)}
+/* posledních 10 sekund: plynule do ticha, pak gong */
+function fade(sec){if(!node)return;const a=Math.min(1,sec/10),c=Float32Array.from({length:65},(_,i)=>Math.sin(Math.PI/2*a*(1-i/64))**2);out.gain.setValueCurveAtTime(c,ac.currentTime,Math.max(.2,sec-.3))}
+function stop(){if(!node)return;const n=node,g=gain;node=null;g.gain.setTargetAtTime(0,ac.currentTime,.4);setTimeout(()=>{n.forEach(x=>{try{x.stop()}catch{}});g.disconnect()},2500)}
+function gong(){audio();const t=ac.currentTime;for(const [f,v,d] of[[110,.3,7],[221,.18,5.5],[297,.12,4],[442,.07,3],[603,.04,2]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}}
+
+/* ---------- meditace ---------- */
+const stars=h=>{const q=rng(5);return `<svg class="stars" viewBox="0 0 390 740" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${Array.from({length:h/5|0},()=>`<circle cx="${q()*390|0}" cy="${q()*h|0}" r="${(.4+q()**3*1.3).toFixed(1)}" fill="#fff" opacity="${(.15+q()*.5).toFixed(2)}"/>`).join('')}</svg>`};
+function home(){const m=$('#med');m.className='screen';m.innerHTML=`<div class="scr">${stars(330)}<div class="first">${tip()}<div class="orb"><strong id="num">${len}</strong><span>minut</span></div>
+<div class="lens" role="group" aria-label="Délka meditace v minutách">${LENS.map(l=>`<button data-l="${l}" aria-pressed="${l===len}">${l}</button>`).join('')}</div>
+<button class="row" id="pick"><i>Zvuk</i><span>${SOUNDS[snd][0]}</span></button><button class="main" id="go">Začít</button></div><div class="st"><div id="stats"></div><div class="bk" id="bk"></div></div></div>`;
+ m.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{len=+b.dataset.l;D.len=len;save();$('#num').textContent=len;m.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#pick').onclick=pick;$('#go').onclick=start;if($('#tipx'))$('#tipx').onclick=()=>{D.tip=1;save();home()};stats();backup()}
+function pick(){const d=document.createElement('div');d.className='sheet';const one=(s,i)=>`<button class="snd" data-i="${i}" aria-pressed="${i===snd}"><span>${s[0]}<small>${s[1]}</small></span><em></em></button>`,al=SOUNDS.map(one);
+ d.innerHTML=`<div role="dialog" aria-label="Výběr zvuku"><h3>Zvuk k meditaci</h3><p style="margin:0">Klepnutím si ho poslechneš.</p><div class="list"><div class="grp">Melodie</div>${al.slice(0,5).join('')}<button class="snd" id="mask" aria-pressed="${mask}"><span>Tichý šum pod melodií<small>Zakryje hluk okolí, třeba ve vlaku</small></span><em></em></button><div class="grp">Šum a příroda</div>${al.slice(5).join('')}</div><button class="main" id="ok">Hotovo</button></div>`;
+ $('#med').append(d);const end=()=>{stop();d.remove();D.snd=snd;D.mask=mask;save();home()};
+ $('#mask').onclick=e=>{mask=!mask;e.currentTarget.setAttribute('aria-pressed',mask);if(snd<5)play(snd)};
+ d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{snd=+b.dataset.i;d.querySelectorAll('[data-i]').forEach(x=>x.setAttribute('aria-pressed',x===b));play(snd)});
+ $('#ok').onclick=end;d.onclick=e=>{if(e.target===d)end()};$('#ok').focus()}
+const el=()=>Math.min(len*60,(run.acc+(run.from?Date.now()-run.from:0))/1000);
+function start(){run={acc:0,from:Date.now(),at:Date.now(),len};lock();mark();gong();play(snd,6);$('#nav').hidden=true;const m=$('#med');m.className='screen run';
+ m.innerHTML=stars(600)+`<div class="top"></div><div class="orb"><svg viewBox="0 0 200 200" fill="none" stroke-width="2" aria-hidden="true"><circle cx="100" cy="100" r="98" stroke="#ffffff22"/><circle id="arc" cx="100" cy="100" r="98" stroke="#ec4a3c" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><strong id="left"></strong><span>${SOUNDS[snd][0]}</span></div><button class="wake" id="wake" hidden>Zvuk se přerušil. Klepni a poběží dál.</button><div class="two"><button id="pause">Pozastavit</button><button id="quit">Ukončit</button></div>`;
+ $('#wake').onclick=()=>{$('#wake').hidden=true;run.faded=false;play(snd,3)};
+ $('#pause').onclick=e=>{$('#wake').hidden=true;if(run.from){run.acc+=Date.now()-run.from;run.from=0;stop();e.target.textContent='Pokračovat'}else{run.from=Date.now();run.faded=false;play(snd,3);e.target.textContent='Pozastavit'}mark()};
+ $('#quit').onclick=quit;tick();run.t=setInterval(tick,250)}
+function tick(){if(!run)return;if(Date.now()-run.mk>1e4)mark();const e=el(),r=Math.ceil(len*60-e);$('#left').textContent=(r/60|0)+':'+String(r%60).padStart(2,'0');$('#arc').setAttribute('stroke-dasharray',e/(len*60)*100+' 100');if(r<=0)finish(len);else if(run.from&&r<=10&&!run.faded){run.faded=true;fade(len*60-e)}}
+function quit(){const e=el()/60;if(e>=5)return finish(Math.floor(e));
+ const d=document.createElement('div');d.className='sheet';d.innerHTML='<div role="dialog" aria-label="Ukončit meditaci"><h3>Ukončit už teď?</h3><p>Meditace kratší než 5 minut se do statistik nezapočítá.</p><div class="two" style="padding:0"><button id="yes" style="background:#2b2e2c">Ukončit</button><button id="no" style="background:#d6352a">Pokračovat</button></div></div>';
+ $('#med').append(d);$('#no').onclick=()=>d.remove();$('#yes').onclick=()=>{end();home()};$('#no').focus()}
+function end(){clearInterval(run.t);run=null;D.run=null;save();unlock();stop();$('#nav').hidden=false}
+function finish(min){const at=run.at;addSession(at,min);end();gong();const q=nextQuote(),m=$('#med');m.className='screen';
+ m.innerHTML=stars(170)+`<div class="quote"><p>${q[0]}</p><cite>${q[1]}<br>${q[2]}</cite></div><p class="done">Meditace trvala ${min} ${pl(min,'minutu','minuty','minut')}.</p><button class="main" id="back">Hotovo</button>`;$('#back').onclick=home}
+/* průběžný zápis, aby se meditace neztratila, když ji telefon ukončí */
+function mark(){if(!run)return;run.mk=Date.now();D.run=[run.at,Math.floor(el()/60),run.len];save()}
+/* displej zůstane zapnutý */
+let wl;
+async function lock(){try{if(!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.onrelease=()=>{wl=null};if(!run)unlock()}}catch{wl=null}}
+function unlock(){wl?.release().catch(()=>{});wl=null}
+/* návrat do appky, například po telefonátu */
+function back(){if(!run)return;lock();tick();if(!run||!run.from||snd===8||!ac)return;const r=run;ac.resume?.().catch(()=>{});setTimeout(()=>{if(run===r&&r.from&&$('#wake'))$('#wake').hidden=ac.state==='running'},700)}
+
+
+/* ---------- statistiky ---------- */
+let now=new Date();
+let mode='m',off=0;
+function stats(){now=new Date();const log=D.sessions.map(([t,m])=>[new Date(t),m]),y=mode==='y',d=y?new Date(now.getFullYear()+off,0,1):new Date(now.getFullYear(),now.getMonth()+off,1);
+ const sel=log.filter(([x])=>x.getFullYear()===d.getFullYear()&&(y||x.getMonth()===d.getMonth())),sum=sel.reduce((a,x)=>a+x[1],0);
+ const n=y?12:new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),b=Array(n).fill(0);sel.forEach(([x,v])=>b[y?x.getMonth():x.getDate()-1]+=v);const mx=Math.max(...b,1),dn=new Set(sel.map(([x])=>x.toDateString())).size;
+ let cal='';if(!y){const w=(d.getDay()+6)%7,cur=off===0?now.getDate():0;cal='<div class="cal">'+['Po','Út','St','Čt','Pá','So','Ne'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(w)+b.map((v,i)=>{const c=(i+w)%7,on=v>0;return `<span class="${on?'on':''}${on&&(c===0||!b[i-1])?' l':''}${on&&(c===6||!b[i+1])?' e':''}${i+1===cur?' now':''}" aria-label="${i+1}. ${on?v+' min':'bez meditace'}"><i>${i+1}</i></span>`}).join('')+'</div>'}
+ $('#stats').innerHTML=`<h2>Statistiky</h2><div class="seg"><button id="sm" aria-pressed="${!y}">Měsíc</button><button id="sy" aria-pressed="${y}">Rok</button></div>
+ <div class="per"><button id="pv" aria-label="Předchozí">‹</button><span>${y?d.getFullYear():MES[d.getMonth()]+' '+d.getFullYear()}</span><button id="nx" aria-label="Další" ${off===0?'disabled':''}>›</button></div>
+ <div class="nums"><div><strong>${sel.length}</strong><span>${pl(sel.length,'meditace','meditace','meditací')}</span></div><div><strong>${sum.toLocaleString('cs')}</strong><span>${pl(sum,'minuta','minuty','minut')}</span></div><div><strong>${dn}</strong><span>${pl(dn,'den','dny','dní')} s meditací</span></div></div>${cal}
+ <div class="bars" role="img" aria-label="Minuty meditace ${y?'po měsících':'po dnech'}">${b.map(v=>`<i style="height:${v/mx*100}%"></i>`).join('')}</div><div class="ax">${y?'<span>leden</span><span>prosinec</span>':`<span>1.</span><span>${n}.</span>`}</div><p class="note">Sloupce ukazují minuty ${y?'po měsících':'po dnech'}.</p>`;
+ $('#sm').onclick=()=>{mode='m';off=0;stats()};$('#sy').onclick=()=>{mode='y';off=0;stats()};$('#pv').onclick=()=>{off--;stats()};$('#nx').onclick=()=>{off++;stats()}}
+
+/* ---------- záloha ---------- */
+const alone=navigator.standalone||matchMedia('(display-mode: standalone)').matches,ios=/iPhone|iPad/.test(navigator.userAgent);
+const tip=()=>!alone&&ios&&!D.tip?'<div class="tip">Přidej si appku na plochu: v Safari klepni na Sdílet (může být pod ···) a vyber Přidat na plochu. Údaje si pak appka ukládá tam, ne v Safari.<br><button id="tipx">Rozumím</button></div>':'';
+const dm=t=>{const d=new Date(t);return d.getDate()+'. '+(d.getMonth()+1)+'. '+d.getFullYear()};
+function backup(msg){const e=$('#bk');if(!e)return;const any=D.sessions.length||Object.keys(D.days).length,first=Math.min(...D.sessions.map(x=>x[0]),...Object.keys(D.days).map(k=>+new Date(k+'T12:00'))),old=any&&Date.now()-(D.bk||first)>30*864e5;
+ e.innerHTML=`<h2>Záloha</h2><p class="${old&&!msg?'old':''}" role="status">${msg||(old?'Je čas na novou zálohu. ':'')+(D.bk?'Poslední záloha: '+dm(D.bk)+'.':'Údaje jsou jen v tomhle telefonu. Zálohu si ulož třeba do Souborů.')}</p><div><button id="bs" ${any?'':'disabled style="opacity:.45"'}>Uložit zálohu</button><button id="br">Obnovit</button></div>`;
+ $('#bs').onclick=async()=>{const txt=exportData(),nm='meditace-zaloha-'+key(new Date()),fs=[new File([txt],nm+'.json',{type:'application/json'}),new File([txt],nm+'.txt',{type:'text/plain'})].find(f=>{try{return navigator.canShare?.({files:[f]})}catch{return false}});
+  try{if(ios&&fs)await navigator.share({files:[fs]});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=nm+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}D.bk=Date.now();save();backup('Záloha je uložená.')}catch(x){if(x.name!=='AbortError')backup('Zálohu se nepodařilo uložit. Zkus to znovu.')}};
+ $('#br').onclick=()=>{$('#file').value='';$('#file').click()}}
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;let n;try{if(f.size>5e6)throw 0;n=parseData(await f.text())}catch{return backup('Tenhle soubor není záloha appky. Nic se nezměnilo.')}
+ const c=Object.values(n.days).filter(Boolean).length,d=document.createElement('div');d.className='sheet';d.innerHTML=`<div role="dialog" aria-label="Obnovit zálohu"><h3>Obnovit zálohu?</h3><p>V záloze je ${n.sessions.length} ${pl(n.sessions.length,'meditace','meditace','meditací')} a ${c} ${pl(c,'den','dny','dní')} bez cukru. Nahradí všechno, co je v appce teď.</p><div class="two" style="padding:0"><button id="ry" style="background:#2b2e2c">Obnovit</button><button id="rn" style="background:#d6352a">Zrušit</button></div></div>`;
+ $('#med').append(d);$('#rn').onclick=()=>d.remove();$('#ry').onclick=()=>{replaceData(n);({len,snd,mask}=D);T=null;home();backup('Záloha je obnovená.')};$('#rn').focus()};
+
+/* ---------- strom ---------- */
+const FULL=91,R=rng(41),STEM=9,GA=2.39996;
+/* koruna: každý den přibude jeden trs na okraj, takže koruna roste ven */
+const C=Array.from({length:FULL-STEM},(_,k)=>{const rr=14.6*Math.sqrt(k+.35)*(.93+R()*.14),a=k*GA+R()*.35;let lob=1+.06*Math.sin(3*a+.6)+.05*Math.sin(5*a+2),y=Math.sin(a)*rr*.92*lob;if(y>0)y*=.72;return{x:Math.cos(a)*rr*1.06*lob,y,r:.86+R()*.32,ro:R()*6.28,sd:R()*1e6|0,n:0}});
+C.forEach((c,k)=>{let best=1e9;c.p=-1;c.q=.5;for(let j=0;j<k;j++){const o=C[j],up=c.y-o.y,d=Math.hypot(c.x-o.x,up)*1.12+(up>0?up*2.4:0);if(d<best){best=d;c.p=j}}for(let q=.42;q<=1;q+=.06){const ty=(1-q)*150,d=Math.hypot(c.x,c.y-ty)+Math.max(0,c.y-ty)*2.4;if(d<best){best=d;c.p=-1;c.q=q}}});
+for(let k=C.length-1;k>=0;k--){C[k].n++;if(C[k].p>=0)C[C[k].p].n+=C[k].n}
+/* trs listí: skutečné lístky ve třech vrstvách, každá je jedna cesta */
+const spray=(q,n,r0,r1,L,up)=>{let d='';for(let i=0;i<n;i++){const a=(i+q()*.7)/n*6.283,r=r0+q()*(r1-r0),x=Math.cos(a)*r,y=Math.sin(a)*r-up,t=a+(q()-.5)*1.3,l=L*(.8+q()*.45),c=Math.cos(t),s=Math.sin(t),P=(u,v)=>(x+l*(u*c-v*s)).toFixed(2)+' '+(y+l*(u*s+v*c)).toFixed(2);d+=`M${P(0,0)}C${P(.2,-.4)} ${P(.7,-.42)} ${P(1,0)}C${P(.7,.36)} ${P(.2,.34)} ${P(0,0)}Z`}return d};
+C.forEach(c=>{const q=rng(c.sd);c.a=spray(q,11,.3,.66,.62,-.1)+spray(q,5,0,.2,.6,0);c.b=spray(q,8,.12,.52,.54,.12);c.d=spray(q,4,.05,.34,.46,.38)});
+const mix=(a,b,t)=>'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*t))+')',F=v=>v.toFixed(1);
+const LEAF='M0 0C.18-.42 .68-.46 1 0C.68 .3 .2 .3 0 0Z';
+const DAYS=30,V=d=>+(d/DAYS*FULL).toFixed(4),height=d=>d*10;
+/* kresba jednoho stromu, kořen v bodě 0,0 */
+function draw(s,dry,hot=1e9){const g=Math.min(1,s/FULL),n=Math.ceil(s),fr=s-Math.floor(s)||1,yg=Math.min(1,s/14),top=-(10+Math.min(s,14)*3.9+Math.max(0,s-14)*1.62),lean=7*g;
+ const bark=dry?'#7a6a55':mix([104,158,62],[122,84,54],yg),dark=dry?'#5d4f3e':mix([78,130,48],[88,58,38],yg);
+ const w=1.6+g*10.5,fl=w*(1+.9*g),at=q=>[Math.sin(q*3.1)*lean-q*lean*.4,top*q];
+ let limb='',back='',crown='',stem='';
+ const sc=.72+.28*g,pos=C.map(c=>[at(1)[0]+c.x*sc,top+c.y*sc]),m=Math.max(0,n-STEM);
+ for(let k=0;k<m;k++){const c=C[k],[x,y]=pos[k],[px,py]=c.p<0?at(c.q):pos[c.p],lw=Math.max(.9,Math.min(w*.62,1.05*Math.sqrt(c.n)*(.35+.75*g)));limb+=`<path d="M${F(px)} ${F(py)}Q${F(px+(x-px)*.72)} ${F(py+(y-py)*.18)} ${F(x)} ${F(y)}" stroke-width="${F(lw)}"/>`}
+ const [mx,my]=at(.5),[tx,ty]=at(1),tw=w*.42;
+ const trunk=`<path fill="${bark}" d="M${F(-fl-3*g)} 2C${F(-w*.95)} -5 ${F(mx-w*.75)} ${F(my*.7)} ${F(mx-w*.62)} ${F(my)}S${F(tx-tw)} ${F(ty*.85)} ${F(tx-tw*.5)} ${F(ty)}L${F(tx+tw*.5)} ${F(ty)}C${F(tx+tw)} ${F(ty*.85)} ${F(mx+w*.62)} ${F(my*1.25)} ${F(mx+w*.62)} ${F(my)}S${F(w*.95)} -6 ${F(fl+4*g)} 2Q0 ${F(4*g+1)} ${F(-fl-3*g)} 2Z"/>`+(g>.12?`<path fill="${dark}" opacity=".55" d="M${F(w*.15)} 3Q${F(w*.5)} -8 ${F(mx+w*.12)} ${F(my)}Q${F(mx+w*.3)} ${F(my*1.4)} ${F(tx+tw*.4)} ${F(ty)}C${F(tx+tw)} ${F(ty*.85)} ${F(mx+w*.62)} ${F(my*1.25)} ${F(mx+w*.62)} ${F(my)}S${F(w*.95)} -6 ${F(fl+4*g)} 2Z"/><path fill="none" stroke="${dark}" stroke-width="${F(.8+g)}" stroke-linecap="round" opacity=".6" d="M${F(mx-w*.25)} ${F(my*.95)}q${F(-w*.12)} ${F(-my*.18)} ${F(-w*.1)} ${F(-my*.4)}"/>`:'');
+ const ls=Math.max(0,1-Math.max(0,s-13)/16);
+ if(!dry&&ls>0)for(let i=0;i<Math.min(STEM,n);i++){const q=Math.min(1,s<STEM?(i+1)/n:.3+.7*(i+1)/STEM),[x,y]=at(q),tip=i===n-1,sd=i%2?1:-1,L=(15+Math.min(s,9)*.9)*ls*(tip?Math.max(.15,fr):1),a=tip?-90+sd*26:-90+sd*(66-q*18);
+  stem+=`<g transform="translate(${F(x)} ${F(y)}) rotate(${F(a)}) scale(${L.toFixed(2)})"><path d="${LEAF}" fill="${i>=Math.ceil(hot)?'#c3e85f':sd<0?'#79bd45':'#58a53d'}"/><path d="M.06 0Q.5-.07 .86 0" stroke="#fff" stroke-opacity=".4" stroke-width=".035" fill="none"/></g>`}
+ if(!dry){const ord=[...Array(m).keys()].sort((a,b)=>pos[a][1]-pos[b][1]);for(const k of ord){const c=C[k],[x,y]=pos[k],last=k===m-1,z=(15+10*g)*c.r*(last?Math.max(.1,fr):1),t=Math.max(0,Math.min(1,.5-c.y/230-c.x/420));
+   const o=k>=Math.ceil(hot)-STEM?['#6fae35','#a5d64a','#d2ef7c']:[mix([30,92,50],[62,132,52],t),mix([50,128,56],[104,172,62],t),mix([82,156,62],[172,212,92],t)];
+   back+=`<circle cx="${F(x+2)}" cy="${F(y+5)}" r="${F(z*.62)}"/>`;
+   crown+=`<g transform="translate(${F(x)} ${F(y)}) scale(${z.toFixed(2)})"><path d="${c.a}" fill="${o[0]}"/><path d="${c.b}" fill="${o[1]}"/><path d="${c.d}" fill="${o[2]}"/></g>`}}
+ else{const q=rng(3);for(let k=0;k<m;k+=9){const [x,y]=pos[k];stem+=`<path d="${LEAF}" fill="#b07a35" transform="translate(${F(x)} ${F(y)}) rotate(${60+q()*70|0}) scale(12)"/>`}if(!m)stem=`<path d="${LEAF}" fill="#b07a35" transform="translate(${F(tx)} ${F(ty)}) rotate(70) scale(16)"/>`}
+ if(s<=0)return '<path d="M-17 3Q-9-7 0-7T17 3Z" fill="#7a5432"/><g transform="translate(0 -8) rotate(-18)"><path d="M-8 1C-8-5 2-8 9-2C7 5-4 7-8 1Z" fill="#a86d38"/><path d="M-5-1.500Q0-5 5-3" stroke="#deb179" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>';
+ return `<g fill="none" stroke="${dark}" stroke-linecap="round">${dry?limb:''}</g>${dry?trunk:`<g fill="#245f33">${back}</g>${''}`}${dry?'':`<g fill="none" stroke="${dark}" stroke-linecap="round">${limb}</g>${trunk}`}${crown}${stem}`}
+const SPOT=[[-122,-27,.3],[128,-25,.27],[-62,-33,.2],[72,-33,.19],[-172,-22,.23],[176,-20,.22],[-92,-34,.15],[100,-31,.15],[-30,-35,.14],[36,-34,.14],[-146,-29,.16],[152,-27,.16]];
+const cloud=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M-34 10A13 13 0 0 1-28-11A19 19 0 0 1 6-19A15 15 0 0 1 30-8A10 10 0 0 1 34 10Z" fill="#fff"/>`;
+const full=draw(FULL,false),LAND=[[-74,7],[62,9],[-112,12],[104,6],[-42,11],[36,12],[140,11],[-150,9]];
+const lying=n=>LAND.slice(0,n).map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${[-14,12,-28,20,8,-18,24,-6][i]})"><ellipse cx="11" cy="3" rx="13" ry="2.500" fill="#1f5226" opacity=".5"/><path d="${LEAF}" transform="scale(23)" fill="${i%2?'#e0a02e':'#d9822b'}"/><path d="M1.500 0Q12-1.500 20 0" stroke="#8a4a17" stroke-width="1" fill="none"/></g>`).join('');
+let bgKey='';
+function tree(d,dry){const s=V(d),g=Math.min(1,s/FULL),key=T.forest+'|'+dry;
+ if(key!==bgKey){bgKey=key;const tuft=(x,y)=>`<path d="M${x-5} ${y}q1-7-2-11q5 4 5 11q0-9 4-14q-1 7 0 14z"/>`;
+  $('#bg').innerHTML=`<defs><g id="grown">${full}</g></defs>${cloud(-120,-300,.9)}${cloud(108,-338,.72)}<path d="M-900 60V-20Q-130-48 40-32T900-28V60Z" fill="${dry?'#aaa368':'#8cc765'}"/>${SPOT.slice(0,T.forest).sort((a,b)=>a[2]-b[2]).map(([x,y,k])=>`<use href="#grown" transform="translate(${x} ${y}) scale(${k})"/>`).join('')}<path d="M-900 80V0Q-70-15 0-8T900 4V80Z" fill="${dry?'#7d7440':'#3f8f3f'}"/><g fill="${dry?'#928950':'#5fae4c'}">${tuft(-150,2)}${tuft(-88,8)}${tuft(98,4)}${tuft(160,9)}</g>`}
+ $('#tree').innerHTML=`<ellipse cx="6" cy="1" rx="${F(12+62*g)}" ry="${F(3+5*g)}" fill="${dry?'#655d33':'#2f7434'}"/>${draw(s,dry,T.done?V(T.s-1):1e9)}${lying(performance.now()<land?Math.max(0,T.fallen-air):T.fallen)}`}
+const stage=s=>s===0?'Semínko':s<3?'Klíček':s<6?'Výhonek':s<13?'Stromek':s<21?'Mladý strom':s<DAYS?'Velký strom':'Dospělý strom';
+let T=null,shown=0,raf,land=0,air=0;
+function to(s){cancelAnimationFrame(raf);const a=shown,t0=performance.now();if(calm.matches||T.dry){shown=s;tree(s,T.dry);return}const step=t=>{const k=Math.min(1,(t-t0)/900);shown=a+(s-a)*(1-(1-k)**3);tree(k===1?s:shown,false);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+function leaf(n){for(let i=0;i<n;i++){const d=document.createElement('div');d.className='fall';d.style.cssText=`margin-left:${(i-n/2)*34}px;animation-delay:${i*.18}s`;d.innerHTML=`<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 24Q2 4 24 2Q23 23 2 24Z" fill="${n>1?'#a5742c':'#7fae3a'}"/></svg>`;$('#sug').append(d);setTimeout(()=>d.remove(),4500)}air=n;land=performance.now()+2100;setTimeout(()=>{if(!T)return;if(T.dry)tree(T.last,true);else tree(shown,false)},2150)}
+function sugar(){const e=$('#sug'),first=!T,was=T;T=replay(D.days,new Date());
+ if(first||T.forest!==was.forest&&!T.s)shown=first?T.s:0;
+ const drop=T.dries>D.seen[1]?6:T.drops>D.seen[0]?1:0;if(D.seen[0]!==T.drops||D.seen[1]!==T.dries){D.seen=[T.drops,T.dries];save()}
+ e.classList.toggle('dry',T.dry);
+ e.querySelector('header').innerHTML=T.dry?'<h2>Strom uschl</h2><p>Dva dny po sobě byl cukr. Dnes můžeš zasadit nové semínko.</p>':`<h2>${stage(T.s)}</h2><p>${T.s>=DAYS?'Zůstane stát a vedle vyroste další.':T.s===0?`Dospělý strom z něj bude za ${DAYS} dní.`:`Den ${T.s} z ${DAYS}, výška ${height(T.s)} cm`}</p><p>${T.forest?`Dospělé stromy v krajině: ${T.forest}`:''}</p>`;
+ const warn=T.miss&&T.fallen&&!T.done?'Spadl list. Když bude cukr i dnes, strom uschne.':'';
+ e.querySelector('.ground').innerHTML=(T.yest?'<div class="yest">Včerejšek není označený. Byl bez cukru?<div><button id="yy">Ano, bez cukru</button><button id="yn">Ne, byl cukr</button></div></div>':'')+`<button class="big" id="hit" ${T.done?'disabled':''}>${T.done?'Dnešek je bez cukru':T.dry?'Dnes bez cukru, začít znovu':'Dnes bez cukru'}</button><div class="sub">${T.done?`${T.s?`Dnes strom vyrostl o ${height(1)} cm.`:''}<button id="undo">Vrátit</button>`:T.yest?'Včerejšek jde označit do dnešního poledne.':T.fix?`${T.fix===1?'Včera byl cukr.':'Včerejšek je započítaný.'}<button id="fix">Změnit</button>`:warn||'Klepni, až budeš mít den za sebou.'}</div>${T.fix===1&&warn&&!T.done?`<div class="sub" style="min-height:0">${warn}</div>`:''}`;
+ const set=(k,v)=>()=>{if(v===null)delete D.days[k];else D.days[k]=v;save();sugar()},t=key(new Date()),y=dayBefore(t);
+ $('#hit').onclick=set(t,1);if(T.done)$('#undo').onclick=set(t,null);
+ if(T.yest){$('#yy').onclick=set(y,2);$('#yn').onclick=set(y,0)}
+ if($('#fix'))$('#fix').onclick=set(y,null);
+ if(T.dry){cancelAnimationFrame(raf);shown=0;tree(T.last,true)}else to(T.s);if(drop)leaf(drop)}
+$('#sug').innerHTML='<header></header><div class="land"><svg id="bg" viewBox="-195 -350 390 366" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg><svg id="tree" viewBox="-195 -350 390 366" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Strom podle počtu dní bez cukru"></svg></div><div class="ground"></div>';
+
+/* ---------- přepínání ---------- */
+function show(t){tab=t;for(const i of['med','sug'])$('#'+i).hidden=i!==t;const g=t==='sug';$('#app').classList.toggle('green',g);$('#tabM').toggleAttribute('aria-current',!g);$('#tabS').toggleAttribute('aria-current',g);if(t==='med')home();else sugar()}
+$('#tabM').onclick=()=>show('med');$('#tabS').onclick=()=>show('sug');
+/* meditace přerušená zavřením appky */
+if(D.run){const [at,m]=D.run;D.run=null;if(m>=5)addSession(at,m);save()}
+show('med');
+/* nový den, poledne a návrat do appky */
+let stamp=key(new Date())+(new Date().getHours()<12);
+function check(){const n=key(new Date())+(new Date().getHours()<12);if(n===stamp||run)return;stamp=n;if(tab==='sug')sugar();else if($('#stats')&&!$('.sheet'))stats()}
+setInterval(check,2e4);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){check();back()}else if(run)mark()});
+addEventListener('pageshow',back);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+ready.then(boot);
+</script></body></html>
